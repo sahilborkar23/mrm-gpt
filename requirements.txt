@@ -1,0 +1,5 @@
+llama-index==0.10.34
+openai==1.25.2
+git+https://github.com/FlagOpen/FlagEmbedding.git
+llama-index-postprocessor-flag-embedding-reranker==0.1.3
+peft==0.11.1

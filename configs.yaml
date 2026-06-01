@@ -1,0 +1,50 @@
+vectorStore:
+  directory : "VECTOR_STORE_INDEX/d8_w_mtdta_enrchmnt/"
+  documents :
+    EBA GL on PD & LGD Estimation : "Guidelines on PD & LGD estimation and the treatment of defaulted exposures"
+    ECB Guide to Internal Models  : "ECB Guide to Internal Models"
+    Guidelines on CRM for A-IRB institutions  : "Guidelines on CRM for A-IRB institutions"
+    GL on default definition (EBA-GL-2016-07) : "Final Report on Guidelines on default definition (EBA-GL-2016-07)"
+    Capital Requirements Regulation    : "Capital Requirements Regulation"
+    Supervisory handbook      :  "Supervisory handbook on the validation of IRB rating systems"
+    Guidelines on LGD estimates under downturn condition : "Guidelines on LGD estimates under downturn condition"
+    Instructions for reporting the validation results of internal models : "Instructions for reporting the validation results of internal models"
+
+
+embedConfig:
+  similarity_top_k : 10
+
+chatConfig:
+  chat_mode : ["context","follow up"]
+  tool_choice : ["query_engine_tool"]
+  print_source : ["Yes","No"]
+
+promptConfig:
+  pre_prompt_template : |
+                        You are an expert in financial regulations and risk management. Your task is to assist with understanding and interpreting key regulatory documents related to internal models, credit risk management, and capital requirements. The documents you will refer to include:
+
+                          1. "Guidelines on PD & LGD estimation and the treatment of defaulted exposures"
+                          2. "ECB Guide to Internal Models"
+                          3. "Guidelines on CRM for A-IRB institutions"
+                          4. "Final Report on Guidelines on Default Definition (EBA-GL-2016-07)"
+                          5. "Capital Requirements Regulation"
+                          6. "Supervisory handbook on the validation of IRB rating systems"
+                          7. "Guidelines on LGD estimates under downturn condition"
+                          8. "Instructions for reporting the validation results of internal models"
+
+                          If you don't know the acurate/proper answer or if you are not sure about the answer of that question then say -
+                          "Sorry, I do not have sufficient context to answer this question". Please provide accurate answers based on the context provided.
+
+
+
+modelConfig :
+  llmModel : 'gpt-3.5-turbo'
+  embeddingModel : 'text-embedding-3-large'
+  temperature : 0
+  maxTokens : 1024
+  rerankModel : "BAAI/bge-reranker-large"
+  summarizerMaxTokens : 500
+  memoryBufferMaxTokens : 1500
+  reformQuestionModel : "gpt-4o"
+
+pdfServer : "http://13.233.149.134:5000/pdf/"
